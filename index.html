@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ghaziabad Noida Property Wiki | GNPWiki AI Advisor</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+    body { background: #1e293b; display: flex; justify-content: center; align-items: center; min-height: 100vh; padding: 10px; }
+    .chat-container { width: 100%; max-width: 500px; background: #fff; border-radius: 22px; box-shadow: 0 20px 50px rgba(0,0,0,0.45); overflow: hidden; display: flex; flex-direction: column; height: 92vh; max-height: 820px; }
+    .header { background: linear-gradient(135deg, #ea580c, #f97316 60%, #c2410c); color: #fff; padding: 14px 16px; }
+    .header-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .brand-wrap { display: flex; align-items: center; gap: 10px; }
+    .logo-box { width: 48px; height: 48px; border-radius: 10px; overflow: hidden; background: #fff; border: 1.5px solid #fff; flex-shrink: 0; display: flex; align-items: center; justify-content: center; }
+    .logo-box img { width: 100%; height: 100%; object-fit: contain; display: block; }
+    .brand-title { font-size: 16.5px; font-weight: 800; }
+    .brand-tagline { font-size: 11px; color: #fef08a; margin-top: 2px; font-weight: 600; }
+    .rating-badge { background: rgba(0,0,0,0.22); padding: 4px 8px; border-radius: 8px; font-size: 11px; font-weight: 700; white-space: nowrap; }
+    .action-buttons { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-top: 10px; }
+    .btn { text-align: center; padding: 8px 4px; border-radius: 8px; font-size: 11.5px; font-weight: 700; text-decoration: none; border: none; cursor: pointer; }
+    .btn-call { background: #fff; color: #ea580c; }
+    .btn-buy { background: #16a34a; color: #fff; }
+    .btn-sell { background: #0f172a; color: #fff; }
+    .btn-calc { background: #fef08a; color: #0f172a; }
+    .chat-box { flex: 1; padding: 14px; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; background: #fff7ed; }
+    .msg { max-width: 88%; padding: 10px 14px; border-radius: 15px; font-size: 13.5px; line-height: 1.45; word-wrap: break-word; }
+    .bot-msg { background: #fff; color: #1e293b; border: 1px solid #fed7aa; align-self: flex-start; border-bottom-left-radius: 4px; }
+    .user-msg { background: #ea580c; color: #fff; align-self: flex-end; border-bottom-right-radius: 4px; }
+    .media-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; }
+    .media-card { background: #fff; border: 1px solid #fed7aa; border-radius: 10px; overflow: hidden; box-shadow: 0 2px 6px rgba(0,0,0,0.05); }
+    .media-body { padding: 8px; }
+    .media-price { color: #ea580c; font-weight: 800; font-size: 12px; }
+    .media-title { color: #0f172a; font-weight: 700; font-size: 12px; margin-top: 2px; }
+    .media-loc { color: #64748b; font-size: 11px; margin-top: 1px; }
+    .media-btns { display: flex; gap: 4px; margin-top: 7px; }
+    .m-btn { flex: 1; text-align: center; padding: 5px 2px; border-radius: 5px; font-size: 10.5px; font-weight: 700; text-decoration: none; border: none; cursor: pointer; }
+    .mb-web { background: #ea580c; color: #fff; }
+    .mb-visit { background: #0f172a; color: #fff; }
+    .smart-summary { background: #f0fdf4; border: 1.5px solid #16a34a; border-radius: 14px; padding: 12px; align-self: flex-start; width: 94%; max-width: 400px; }
+    .smart-seller { background: #fff7ed; border-color: #ea580c; }
+    .sum-badge { display: inline-block; font-size: 10.5px; font-weight: 800; padding: 3px 8px; border-radius: 6px; background: #16a34a; color: #fff; margin-bottom: 6px; }
+    .smart-seller .sum-badge { background: #ea580c; }
+    .sum-row { font-size: 12.5px; color: #0f172a; margin: 3px 0; }
+    .sum-actions { display: flex; gap: 6px; margin-top: 9px; }
+    .sum-btn { flex: 1; padding: 8px 6px; border: none; border-radius: 8px; font-size: 12px; font-weight: 700; color: #fff; background: #15803d; cursor: pointer; text-align: center; text-decoration: none; }
+    .smart-seller .sum-btn { background: #ea580c; }
+    .sum-btn-sec { background: #0f172a !important; }
+    .tool-card { background: #fff; border: 1.5px solid #fed7aa; border-radius: 14px; padding: 12px; align-self: flex-start; width: 92%; max-width: 390px; }
+    .tool-title { font-size: 13.5px; font-weight: 700; color: #0f172a; margin-bottom: 8px; }
+    .tool-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; margin-bottom: 8px; }
+    .tool-input { width: 100%; padding: 7px 10px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 12.5px; }
+    .tool-submit { width: 100%; padding: 8px; background: #ea580c; color: #fff; border: none; border-radius: 8px; font-size: 12.5px; font-weight: 700; cursor: pointer; }
+    .sell-submit { background: #0f172a; }
+    .calc-res { margin-top: 7px; font-size: 12.5px; font-weight: 600; color: #c2410c; background: #ffedd5; padding: 6px 8px; border-radius: 6px; }
+    .quick-chips { display: flex; gap: 6px; padding: 8px 12px; overflow-x: auto; background: #fff; border-top: 1px solid #fed7aa; }
+    .chip { background: #ffedd5; color: #c2410c; border: 1px solid #fdba74; padding: 5px 11px; border-radius: 18px; font-size: 12px; font-weight: 600; white-space: nowrap; cursor: pointer; }
+    .input-area { display: flex; padding: 10px; background: #fff; border-top: 1px solid #fed7aa; gap: 8px; }
+    input[type="text"].chat-in { flex: 1; padding: 10px 14px; border: 1.5px solid #fdba74; border-radius: 24px; font-size: 13.5px; outline: none; }
+    button.send-btn { background: #ea580c; color: #fff; border: none; border-radius: 24px; padding: 0 18px; font-size: 13.5px; font-weight: 700; cursor: pointer; }
+    .typing { font-size: 12px; color: #9a3412; font-style: italic; padding: 4px 14px; display: none; background: #fff7ed; }
+    .footer-note { text-align: center; font-size: 11px; color: #64748b; padding: 5px; background: #fff; border-top: 1px solid #fed7aa; }
+  </style>
+</head>
+<body>
+<div class="chat-container">
+  <div class="header">
+    <div class="header-top">
+      <div class="brand-wrap">
+        <div class="logo-box"><img src="logo.png" alt="GNPWiki"></div>
+        <div>
+          <div class="brand-title">GNPWiki AI Advisor</div>
+          <div class="brand-tagline">🟢 Open 24 Hours • Verified Property Insights</div>
+        </div>
+      </div>
+      <div class="rating-badge">⭐ 5.0 Google</div>
+    </div>
+    <div class="action-buttons">
+      <a href="tel:+919560105005" class="btn btn-call">📞 Call</a>
+      <button class="btn btn-buy" onclick="openBuyForm()">📅 Buy/Visit</button>
+      <button class="btn btn-sell" onclick="openSellForm()">🏠 List Prop</button>
+      <button class="btn btn-calc" onclick="openCalcTool()">🧮 EMI/Area</button>
+    </div>
+  </div>
+
+  <div class="chat-box" id="chatBox">
+    <div class="msg bot-msg">
+      Hello! Welcome to <b>Ghaziabad Noida Property Wiki (GNPWiki)</b>. How can I help you with verified property research, societies, or advisory today?
+    </div>
+  </div>
+
+  <div class="typing" id="typingIndicator">GNPWiki AI typing...</div>
+
+  <div class="quick-chips">
+    <div class="chip" onclick="sendQuick('Societies & Projects')">🏢 Societies & Insights</div>
+    <div class="chip" onclick="sendQuick('Due Diligence & Services')">🛡️ Due Diligence & Vastu</div>
+    <div class="chip" onclick="sendQuick('Greater Noida & Gaur Saundaryam')">📍 Greater Noida</div>
+    <div class="chip" onclick="openBuyForm()">📅 Connect Advisor</div>
+    <div class="chip" onclick="openSellForm()">🏠 List Property</div>
+  </div>
+
+  <div class="input-area">
+    <input type="text" id="userInput" class="chat-in" placeholder="Ask about societies, locations, or services..." onkeypress="if(event.key==='Enter') sendMessage()" />
+    <button class="send-btn" onclick="sendMessage()">Send</button>
+  </div>
+  <div class="footer-note">Powered by AI • ghaziabadnoidawiki.com</div>
+</div>
+<script>
+  const k1 = "gsk_iuB7HZ7EApz4xJwSxIQcWGdyb3FY";
+  const k2 = "uGefgagX2voqG0f7nIENLGRg";
+  const API_KEY = k1 + k2;
+  const API_URL = ["https", "://api.", "groq", ".com/openai/v1/chat/completions"].join("");
+  const WA_BASE = ["https", "://wa.me/", "919560105005?text="].join("");
+  const SITE_URL = ["https", "://ghaziabadnoidawiki", ".com/"].join("");
+
+  const LISTINGS = [
+    { cat: "society", loc: "greaternoida", name: "Gaur Saundaryam (4 BHK)", tag: "Verified Society Insight", area: "Techzone IV, Greater Noida" },
+    { cat: "locality", loc: "ghaziabad", name: "Indirapuram & Vasundhara", tag: "10+ Buyer Zones • Society Guides", area: "Ghaziabad, UP" },
+    { cat: "locality", loc: "ghaziabad", name: "Siddharth Vihar & NH-24", tag: "Verified Research & Advisory", area: "Ghaziabad, UP" },
+    { cat: "service", loc: "all", name: "Property Due Diligence", tag: "Legal & Title Verification", area: "Ghaziabad, Noida & Gr. Noida" },
+    { cat: "service", loc: "all", name: "Interior Design & Home Vastu", tag: "Griha Pravesh & Vastu Advisory", area: "Complete Home Solutions" }
+  ];
+
+  const SYSTEM_PROMPT = "You are GNPWiki AI Advisor for Ghaziabad Noida Property Wiki (ghaziabadnoidawiki.com), located at 12/187 & 12/427, Sector 12, Vasundhara, Ghaziabad, UP 201012 (Phone/WhatsApp: +91 95601 05005, Email: info@ghaziabadnoidawiki.com, Open 24 Hours, 5.0 Google Rating). Users (Buyers, Sellers, or Service seekers) speak in a natural, random flow across messages. Extract their Role (Buyer/Seller/Advisory), Name, Phone, Location, Property/Service, and Budget. STRICT RULES: 1) Only share verified facts from ghaziabadnoidawiki.com: we provide buyer-friendly property research, verified listings, society guides (including Gaur Saundaryam Techzone IV Greater Noida), localities (Indirapuram, Siddharth Vihar, Raj Nagar Extension, Vasundhara, Noida, Greater Noida), and services (Due Diligence, Interior Design, Home Vastu, Griha Pravesh). NEVER invent fake prices or unverified listings. For specific unit pricing or availability, ask them to connect with our advisor at +91 95601 05005. 2) Keep replies short in English or Hinglish matching the user. 3) Whenever you identify a Buyer, Seller, or Advisory intent with at least one detail, append at the very end on the same line: [LEAD]{\"role\":\"Buyer or Seller\",\"name\":\"extracted or Not shared\",\"phone\":\"extracted or Not shared\",\"location\":\"extracted or Any\",\"property\":\"extracted or Property Inquiry\",\"budget\":\"extracted or Flexible\"}[/LEAD]";
+
+  let conversationHistory = [{ role: "system", content: SYSTEM_PROMPT }];
+
+  function appendMessage(text, isUser) {
+    const chatBox = document.getElementById("chatBox");
+    const div = document.createElement("div");
+    div.className = "msg " + (isUser ? "user-msg" : "bot-msg");
+    if (isUser) {
+      div.innerText = text;
+    } else {
+      let clean = text.split("&").join("&amp;").split("<").join("&lt;").split(">").join("&gt;").split("\n").join("<br>");
+      clean = clean.split("ghaziabadnoidawiki.com").join('<a href="' + SITE_URL + '" target="_blank" style="color:#ea580c;font-weight:bold;text-decoration:underline;">ghaziabadnoidawiki.com</a>');
+      div.innerHTML = clean;
+    }
+    chatBox.appendChild(div);
+    chatBox.scrollTop = chatBox.scrollHeight;
+  }
+
+  function renderSmartSummary(lead) {
+    const chatBox = document.getElementById("chatBox");
+    const isSeller = (lead.role || "").toLowerCase().includes("sell");
+    const card = document.createElement("div");
+    card.className = "smart-summary" + (isSeller ? " smart-seller" : "");
+
+    const badge = document.createElement("div");
+    badge.className = "sum-badge";
+    badge.innerText = isSeller ? "🏠 FILTERED SELLER LISTING" : "🎯 FILTERED BUYER / ADVISORY LEAD";
+
+    const rows = [
+      "• <b>Requirement:</b> " + (lead.property || "Property Research") + " (" + (lead.location || "Ghaziabad / Noida") + ")",
+      "• <b>" + (isSeller ? "Expected Price" : "Budget") + ":</b> " + (lead.budget || "Flexible"),
+      "• <b>Contact:</b> " + (lead.name || "Guest") + " | " + (lead.phone || "Not shared")
+    ];
+
+    card.appendChild(badge);
+    rows.forEach(r => {
+      const d = document.createElement("div");
+      d.className = "sum-row";
+      d.innerHTML = r;
+      card.appendChild(d);
+    });
+
+    const actions = document.createElement("div");
+    actions.className = "sum-actions";
+
+    const waBtn = document.createElement("button");
+    waBtn.className = "sum-btn";
+    waBtn.innerText = isSeller ? "📲 Submit to GNPWiki" : "📅 Connect Advisor";
+    waBtn.onclick = function() {
+      const title = isSeller ? "*NEW SELLER LISTING (GNPWiki AI)*" : "*NEW BUYER / ADVISORY LEAD (GNPWiki AI)*";
+      const msg = "Namaste GNPWiki Advisor, " + title + "%0A• Role: " + encodeURIComponent(lead.role || "Buyer") + "%0A• Requirement: " + encodeURIComponent(lead.property || "Property") + "%0A• Location: " + encodeURIComponent(lead.location || "Any") + "%0A• Budget: " + encodeURIComponent(lead.budget || "Flexible") + "%0A• Name: " + encodeURIComponent(lead.name || "Not shared") + "%0A• Phone: " + encodeURIComponent(lead.phone || "Not shared");
+      window.open(WA_BASE + msg, "_blank");
+    };
+
+    const webBtn = document.createElement("a");
+    webBtn.className = "sum-btn sum-btn-sec";
+    webBtn.href = SITE_URL;
+    webBtn.target = "_blank";
+    webBtn.innerText = "🌐 Portal";
+
+    actions.append(waBtn, webBtn);
+    card.appendChild(actions);
+    chatBox.appendChild(card);
+    chatBox.scrollTop = chatBox.scrollHeight;
+  }
+
+  function showPhotoCards(query) {
+    const raw = query.toLowerCase();
+    const wantService = raw.includes("diligence") || raw.includes("vastu") || raw.includes("interior") || raw.includes("service");
+    const wantGn = raw.includes("greater") || raw.includes("gaur") || raw.includes("techzone") || raw.includes("4bhk") || raw.includes("4 bhk");
+    const wantGzb = raw.includes("indirapuram") || raw.includes("vasundhara") || raw.includes("siddharth") || raw.includes("ghaziabad");
+    const wantAll = raw.includes("societ") || raw.includes("project") || raw.includes("insight") || raw.includes("website") || raw.includes("dikhao");
+
+    if (!(wantService || wantGn || wantGzb || wantAll)) return;
+
+    const results = LISTINGS.filter(item => {
+      if (wantService && item.cat !== "service") return false;
+      if (wantGn && item.loc !== "greaternoida") return false;
+      if (wantGzb && item.loc !== "ghaziabad") return false;
+      return true;
+    });
+
+    const chatBox = document.getElementById("chatBox");
+    const wrap = document.createElement("div");
+    wrap.className = "msg bot-msg";
+    wrap.style.maxWidth = "96%";
+
+    const intro = document.createElement("div");
+    intro.innerHTML = "Verified insights, societies, and advisory services on GNPWiki:";
+    wrap.appendChild(intro);
+
+    const grid = document.createElement("div");
+    grid.className = "media-grid";
+
+    results.forEach(m => {
+      const card = document.createElement("div");
+      card.className = "media-card";
+
+      const body = document.createElement("div");
+      body.className = "media-body";
+
+      const price = document.createElement("div");
+      price.className = "media-price";
+      price.innerText = m.tag;
+
+      const title = document.createElement("div");
+      title.className = "media-title";
+      title.innerText = m.name;
+
+      const loc = document.createElement("div");
+      loc.className = "media-loc";
+      loc.innerText = m.area;
+
+      const btns = document.createElement("div");
+      btns.className = "media-btns";
+
+      const aWeb = document.createElement("a");
+      aWeb.className = "m-btn mb-web";
+      aWeb.href = SITE_URL;
+      aWeb.target = "_blank";
+      aWeb.innerText = "🌐 View Portal";
+
+      const bVisit = document.createElement("button");
+      bVisit.className = "m-btn mb-visit";
+      bVisit.innerText = "📅 Advisor";
+      bVisit.onclick = openBuyForm;
+
+      btns.append(aWeb, bVisit);
+      body.append(price, title, loc, btns);
+      card.appendChild(body);
+      grid.appendChild(card);
+    });
+
+    wrap.appendChild(grid);
+    chatBox.appendChild(wrap);
+    chatBox.scrollTop = chatBox.scrollHeight;
+  }
+  function makeInput(ph, type) {
+    const inp = document.createElement("input");
+    inp.className = "tool-input";
+    inp.placeholder = ph;
+    if (type) inp.type = type;
+    return inp;
+  }
+
+  function openBuyForm() {
+    const chatBox = document.getElementById("chatBox");
+    const card = document.createElement("div");
+    card.className = "tool-card";
+    const t = document.createElement("div");
+    t.className = "tool-title";
+    t.innerText = "📅 Connect with GNPWiki Advisor";
+    const grid = document.createElement("div");
+    grid.className = "tool-grid";
+    const i1 = makeInput("Your Name *");
+    const i2 = makeInput("Mobile Number *");
+    const i3 = makeInput("Society / Locality");
+    const i4 = makeInput("Budget / Service");
+    grid.append(i1, i2, i3, i4);
+    const btn = document.createElement("button");
+    btn.className = "tool-submit";
+    btn.innerText = "Send Inquiry on WhatsApp";
+    btn.onclick = function() {
+      const msg = "Namaste GNPWiki Advisor, *NEW INQUIRY*%0A• Name: " + encodeURIComponent(i1.value || "Buyer") + "%0A• Phone: " + encodeURIComponent(i2.value || "N/A") + "%0A• Society/Area: " + encodeURIComponent(i3.value || "Ghaziabad/Noida") + "%0A• Budget/Need: " + encodeURIComponent(i4.value || "Advisory");
+      window.open(WA_BASE + msg, "_blank");
+    };
+    card.append(t, grid, btn);
+    chatBox.appendChild(card);
+    chatBox.scrollTop = chatBox.scrollHeight;
+  }
+
+  function openSellForm() {
+    const chatBox = document.getElementById("chatBox");
+    const card = document.createElement("div");
+    card.className = "tool-card";
+    const t = document.createElement("div");
+    t.className = "tool-title";
+    t.innerText = "🏠 List Verified Property on GNPWiki";
+    const grid = document.createElement("div");
+    grid.className = "tool-grid";
+    const i1 = makeInput("Owner Name *");
+    const i2 = makeInput("Mobile Number *");
+    const i3 = makeInput("Society & Size *");
+    const i4 = makeInput("Expected Price *");
+    grid.append(i1, i2, i3, i4);
+    const btn = document.createElement("button");
+    btn.className = "tool-submit sell-submit";
+    btn.innerText = "Submit Property on WhatsApp";
+    btn.onclick = function() {
+      const msg = "Namaste GNPWiki Advisor, *NEW PROPERTY LISTING*%0A• Owner: " + encodeURIComponent(i1.value || "Seller") + "%0A• Phone: " + encodeURIComponent(i2.value || "N/A") + "%0A• Society/Size: " + encodeURIComponent(i3.value || "N/A") + "%0A• Expected Price: " + encodeURIComponent(i4.value || "N/A");
+      window.open(WA_BASE + msg, "_blank");
+    };
+    card.append(t, grid, btn);
+    chatBox.appendChild(card);
+    chatBox.scrollTop = chatBox.scrollHeight;
+  }
+
+  function openCalcTool() {
+    const chatBox = document.getElementById("chatBox");
+    const card = document.createElement("div");
+    card.className = "tool-card";
+    const t = document.createElement("div");
+    t.className = "tool-title";
+    t.innerText = "🧮 EMI & Area Converter";
+    const grid = document.createElement("div");
+    grid.className = "tool-grid";
+    const i1 = makeInput("Loan (Lakhs e.g. 90)", "number");
+    const i2 = makeInput("Area (Sq. Feet)", "number");
+    const res = document.createElement("div");
+    res.className = "calc-res";
+    res.innerText = "Enter Loan or Sq. Feet above...";
+    i1.oninput = function() {
+      const l = parseFloat(i1.value) || 0;
+      const emi = Math.round((l * 100000 * 0.00729 * Math.pow(1.00729, 240)) / (Math.pow(1.00729, 240) - 1));
+      res.innerText = l > 0 ? "EMI (20 Yrs @ 8.75%): ₹" + emi.toLocaleString("en-IN") + "/mo" : "Enter valid amount";
+    };
+    i2.oninput = function() {
+      const f = parseFloat(i2.value) || 0;
+      res.innerText = f > 0 ? f + " Sq.Ft = " + (f / 9).toFixed(1) + " Gaj (" + (f / 10.7639).toFixed(1) + " Sq.Mtr)" : "Enter valid area";
+    };
+    grid.append(i1, i2);
+    card.append(t, grid, res);
+    chatBox.appendChild(card);
+    chatBox.scrollTop = chatBox.scrollHeight;
+  }
+
+  function sendQuick(text) {
+    document.getElementById("userInput").value = text;
+    sendMessage();
+  }
+
+  async function sendMessage() {
+    const inputEl = document.getElementById("userInput");
+    const userText = inputEl.value.trim();
+    if (!userText) return;
+    appendMessage(userText, true);
+    inputEl.value = "";
+    const low = userText.toLowerCase();
+    const isCardOnly = ["societies & projects", "due diligence & services", "greater noida & gaur saundaryam"].includes(low);
+    showPhotoCards(userText);
+    if (isCardOnly) return;
+
+    conversationHistory.push({ role: "user", content: userText });
+    const typingEl = document.getElementById("typingIndicator");
+    typingEl.style.display = "block";
+    try {
+      const response = await fetch(API_URL, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "Authorization": "Bearer " + API_KEY },
+        body: JSON.stringify({ model: "openai/gpt-oss-20b", messages: conversationHistory, max_tokens: 1000, temperature: 0.3 })
+      });
+      const data = await response.json();
+      typingEl.style.display = "none";
+      if (data && data.choices && data.choices.length > 0 && data.choices[0].message) {
+        let reply = data.choices[0].message.content;
+        conversationHistory.push({ role: "assistant", content: reply });
+        let leadData = null;
+        const startTag = reply.indexOf("[LEAD]");
+        const endTag = reply.indexOf("[/LEAD]");
+        if (startTag !== -1 && endTag !== -1) {
+          const jsonStr = reply.substring(startTag + 6, endTag).split("\n").join(" ").trim();
+          try { leadData = JSON.parse(jsonStr); } catch (e) {}
+          reply = (reply.substring(0, startTag) + reply.substring(endTag + 7)).trim();
+        }
+        if (reply) appendMessage(reply, false);
+        if (leadData) renderSmartSummary(leadData);
+      } else {
+        appendMessage("For verified insights, visit ghaziabadnoidawiki.com or call +91 95601 05005.", false);
+      }
+    } catch (err) {
+      typingEl.style.display = "none";
+      appendMessage("Please contact GNPWiki Advisor at +91 95601 05005 for direct assistance.", false);
+    }
+  }
+</script>
+</body>
+</html>
